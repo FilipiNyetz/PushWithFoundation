@@ -12,30 +12,42 @@ struct CRUDView: View {
     @StateObject var notificationVM = pushNotificationManager()
     
     var body: some View {
-        VStack{
+        NavigationStack{
             VStack{
-                TextField("Nome do role", text: $CRUDvm.text)
-                    .frame(width: 280, height: 40)
-                    .background(Color.gray)
-                TextField("Local: ", text: $CRUDvm.local)
-                    .frame(width: 280, height: 40)
-                    .background(Color.gray)
-            }
-            .padding()
-            Button(action: {
-                CRUDvm.addItem()
-            }, label: {
-                HStack{
-                    Text("Adicionar")
+                VStack{
+                    TextField("Nome do role", text: $CRUDvm.text)
+                        .frame(width: 280, height: 40)
+                        .background(Color.gray)
+                    TextField("Local: ", text: $CRUDvm.local)
+                        .frame(width: 280, height: 40)
+                        .background(Color.gray)
                 }
-                .frame(width: 180, height: 40)
-                .background(Color.white)
-                .foregroundStyle(Color.black)
-            })
+                .padding()
+                Button(action: {
+                    CRUDvm.addItem()
+                }, label: {
+                    HStack{
+                        Text("Adicionar")
+                    }
+                    .frame(width: 180, height: 40)
+                    .background(Color.white)
+                    .foregroundStyle(Color.black)
+                })
+                
+                VStack{
+                    ForEach(CRUDvm.passeios, id: \.self){ passeio in
+                        
+                        NavigationLink(destination: selectedDressedView(passeioRecebido: passeio) , label: {
+                            Text("Nome: \(passeio.name)")
+                        })
+                    }
+                    Text("Quantidade de passeios \(CRUDvm.passeios.count)")
+                }
 
-        }
-        .onAppear(){
-            notificationVM.requestNotificationPermission()
+            }
+            .onAppear(){
+                notificationVM.requestNotificationPermission()
+            }
         }
     }
 }
