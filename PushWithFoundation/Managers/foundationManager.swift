@@ -9,6 +9,7 @@ import Foundation
 import FoundationModels
 
 struct FoundationManager {
+    
     private let instructions = """
         You are a weather companion. Write a short, friendly and uplifting message based on today’s weather. Respond only with the final message, no explanations.
         """

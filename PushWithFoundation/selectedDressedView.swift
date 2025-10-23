@@ -11,8 +11,8 @@ struct selectedDressedView: View {
 
     let foudationManager = FoundationManager()
     var passeioRecebido: PasseioModel
-    @State var roupaAdequada: String = ""
     @State var input: String = ""
+    @State var message:String?
 
     var body: some View {
         VStack {
@@ -39,10 +39,11 @@ struct selectedDressedView: View {
                         1. Roupas leves (shorts, blusas leves, sandálias)  
                         2. Roupas quentes (casacos, calças, tênis)  
 
+
                         """
 
                     Task {
-                        try? await foudationManager.generateWeatherMessage(
+                        message = try? await foudationManager.generateWeatherMessage(
                             for: input
                         )
                     }
@@ -51,7 +52,10 @@ struct selectedDressedView: View {
                     Text("Recomendar roupa")
                 }
             )
-            Text("A roupa é: \(roupaAdequada)")
+            if let message{
+                Text("A roupa é: \(message)")
+            }
+            
         }
     }
 }
