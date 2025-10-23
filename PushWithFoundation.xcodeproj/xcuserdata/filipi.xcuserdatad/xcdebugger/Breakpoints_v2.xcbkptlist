@@ -20,20 +20,6 @@
             landmarkType = "7">
             <Locations>
                <Location
-                  uuid = "C6A19397-10B5-4B10-B0E2-E03C96F6448D - a44acf506ec53860"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for PushWithFoundation.FoundationManager.generateWeatherMessage(for: Swift.String) async throws -&gt; Swift.String"
-                  moduleName = "PushWithFoundation.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/filipi/Documents/Documents/Estudos/SwiftUI/Frameworks/PushWithFoundation/PushWithFoundation/Managers/foundationManager.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "36"
-                  endingLineNumber = "36">
-               </Location>
-               <Location
                   uuid = "C6A19397-10B5-4B10-B0E2-E03C96F6448D - aba699f6b3127462"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"

@@ -17,6 +17,7 @@ struct PasseioModel: Hashable {
     let local: String
     let descricaoEvento: String
     let weatherContent: String
+    let temperatura: Double
 
     func toCKRecord() -> CKRecord {
         let record = CKRecord(recordType: "Passeio")
@@ -25,6 +26,7 @@ struct PasseioModel: Hashable {
         record["local"] = local as CKRecordValue
         record["descricaoEvento"] = descricaoEvento as CKRecordValue
         record["weatherContent"] = weatherContent as CKRecordValue
+        record["temperatura"] = weatherContent as CKRecordValue
         return record
     }
 }
@@ -34,6 +36,7 @@ class CloudKitCRUDViewModel: ObservableObject {
     @Published var text: String = ""
     @Published var local: String = ""
     @Published var passeios: [PasseioModel] = []
+    @Published var temperatura: Double = 0.0
     
     init(){
         fetchItems()
@@ -47,6 +50,7 @@ class CloudKitCRUDViewModel: ObservableObject {
         novoPasseio["data"] = data
         novoPasseio["descricaoEvento"] = "Passeio ao ar livre"
         novoPasseio["weatherContent"] = "parcialmente nublado"
+        novoPasseio["temperatura"] = temperatura
 
         saveItem(record: novoPasseio)
     }
@@ -80,7 +84,8 @@ class CloudKitCRUDViewModel: ObservableObject {
             guard let local = record["local"] as? String else{return}
             guard let descricaoEvento = record["descricaoEvento"] as? String else{return}
             guard let weatherContent = record["weatherContent"] as? String else{return}
-             fetchedPasseios.append(PasseioModel(name: name, record: record, data: data, local: local, descricaoEvento: descricaoEvento, weatherContent: weatherContent))
+            guard let temperatura = record["temperatura"] as? Double else{return}
+             fetchedPasseios.append(PasseioModel(name: name, record: record, data: data, local: local, descricaoEvento: descricaoEvento, weatherContent: weatherContent, temperatura: temperatura))
             print("Fetched record: \(record.recordID.recordName)")
         }
         

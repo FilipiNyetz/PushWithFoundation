@@ -21,6 +21,7 @@ struct CRUDView: View {
                     TextField("Local: ", text: $CRUDvm.local)
                         .frame(width: 280, height: 40)
                         .background(Color.gray)
+                    TextField("Temperatura: ",value: $CRUDvm.temperatura, format: .number)
                 }
                 .padding()
                 Button(action: {

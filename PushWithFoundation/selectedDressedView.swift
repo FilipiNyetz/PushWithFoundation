@@ -8,28 +8,51 @@
 import SwiftUI
 
 struct selectedDressedView: View {
-    
+
     let foudationManager = FoundationManager()
     var passeioRecebido: PasseioModel
     @State var roupaAdequada: String = ""
     @State var input: String = ""
-    
+
     var body: some View {
-        VStack{
+        VStack {
             Text("Nome: \(passeioRecebido.name)")
-            Button(action:{
-                input = "Você é um especialista em roupas e deve sempre escolher o melhor tipo de roupa com base em dois fatores: Tipo de clima: \(passeioRecebido.weatherContent) Tipo de passeio: \(passeioRecebido.descricaoEvento) Sua resposta deve indicar apenas o tipo de roupa recomendado, sem descrição detalhada. Use uma das três categorias abaixo ou uma variação adequada: 👕 Roupas leves (shorts, blusa e sapatos abertos) 🧥 Roupas quentes (calças e casacos) ☔️ Roupas para chuva (sapato fechado, casacos e guarda-chuva) "
-                
-                Task{
-                    try? await foudationManager.generateWeatherMessage(for: input)
+            Button(
+                action: {
+                    input = """
+                        You are a clothing expert.  
+                        Your task is to choose the most appropriate type of clothing based on the weather conditions, temperature, and type of outing.
+
+                        Follow the instructions below carefully:  
+                        - Hot or sunny days (temperature above 25°C) require light clothing (shorts, light shirts, sandals).  
+                        - Mild or cool days (temperature between 15°C and 25°C) or windy weather require warm clothing (jackets, pants, sneakers).  
+                        - Cold days (temperature below 15°C) or rainy/humid weather require rain clothing (waterproof jackets, raincoats, closed shoes).
+
+                        Based on the information below, choose only one of the three options.  
+                        Do not add explanations, emojis, or extra text — respond only with the exact clothing type.
+
+                        Weather type: \(passeioRecebido.weatherContent)  
+                        Temperature: \(passeioRecebido.temperatura)°C  
+
+                        Respond with exactly one of the following options:
+
+                        1. Light clothing (shorts, light shirts, sandals)  
+                        2. Warm clothing (jackets, pants, sneakers)  
+                        3. Rain clothing (waterproof jackets, raincoats, closed shoes)
+
+                        """
+
+                    Task {
+                        try? await foudationManager.generateWeatherMessage(
+                            for: input
+                        )
+                    }
+                },
+                label: {
+                    Text("Recomendar roupa")
                 }
-            },
-            label:{
-                Text("Recomendar roupa")
-            })
+            )
             Text("A roupa é: \(roupaAdequada)")
         }
     }
 }
-
-
