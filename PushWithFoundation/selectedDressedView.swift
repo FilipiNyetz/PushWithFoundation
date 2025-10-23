@@ -34,11 +34,10 @@ struct selectedDressedView: View {
                         Weather type: \(passeioRecebido.weatherContent)  
                         Temperature: \(passeioRecebido.temperatura)°C  
 
-                        Respond with exactly one of the following options:
+                        Respond in **Portuguese** with exactly one of the following options:
 
-                        1. Light clothing (shorts, light shirts, sandals)  
-                        2. Warm clothing (jackets, pants, sneakers)  
-                        3. Rain clothing (waterproof jackets, raincoats, closed shoes)
+                        1. Roupas leves (shorts, blusas leves, sandálias)  
+                        2. Roupas quentes (casacos, calças, tênis)  
 
                         """
 
